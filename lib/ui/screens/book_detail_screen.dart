@@ -2,9 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../models/book.dart';
 import '../../core/providers/book_provider.dart';
-import '../../core/providers/theme_provider.dart';
-import '../../core/providers/app_provider.dart';
-import 'reading_screen.dart';
 
 class BookDetailScreen extends StatelessWidget {
   final Book book;
@@ -75,7 +72,7 @@ class BookDetailScreen extends StatelessWidget {
                   onPressed: () => _startReading(context),
                   icon: const Icon(Icons.play_arrow),
                   label: const Text('开始阅读'),
-                  style: ElevatedButtonPressed.styleFrom(
+                  style: ElevatedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 16),
                   ),
                 ),
@@ -125,11 +122,15 @@ class BookDetailScreen extends StatelessWidget {
 
   void _startReading(BuildContext context) {
     if (book.id == -1) {
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) =>
-              ReadingScreen(book: book, content: AppProvider.demoContent ?? ''),
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Row(
+            children: [
+              Icon(Icons.info_outline, color: Colors.orange),
+              SizedBox(width: 8),
+              Text('Demo 书籍可直接阅读，请导入实际书籍文件'),
+            ],
+          ),
         ),
       );
       return;

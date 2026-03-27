@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'dart:typed_data';
 import 'package:syncfusion_flutter_pdf/pdf.dart';
 import '../../models/chapter.dart';
 

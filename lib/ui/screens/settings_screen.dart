@@ -26,13 +26,6 @@ class SettingsScreen extends StatelessWidget {
                       _buildResetButton(context, themeProvider),
                 ),
               ]),
-              const SizedBox(height: 16),
-              _buildSection('其他', [
-                Builder(
-                  builder: (context) =>
-                      _buildResetButton(context, themeProvider),
-                ),
-              ]),
             ],
           );
         },
@@ -138,7 +131,7 @@ class SettingsScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               const Text('行高'),
-              Text('${themeProvider.lineHeight.toStringAsFixed(1)}'),
+              Text(themeProvider.lineHeight.toStringAsFixed(1)),
             ],
           ),
           Slider(
@@ -150,36 +143,6 @@ class SettingsScreen extends StatelessWidget {
             onChanged: (value) {
               themeProvider.setLineHeight(value);
             },
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildMarginSlider(
-    ThemeProvider themeProvider,
-    String label,
-    double min,
-    double max,
-    double value,
-    Function(double) onChanged,
-  ) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [Text(label), Text('${value.toInt()}')],
-          ),
-          Slider(
-            value: value,
-            min: min,
-            max: max,
-            divisions: ((max - min) / 4).toInt(),
-            label: '${value.toInt()}',
-            onChanged: onChanged,
           ),
         ],
       ),

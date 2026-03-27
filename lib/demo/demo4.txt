@@ -1,0 +1,648 @@
+# 数据结构与算法完全指南
+
+## 第一章：数据结构基础
+
+### 1.1 什么是数据结构？
+
+数据结构是计算机存储、组织数据的方式。良好的数据结构可以极大地提高程序的效率和性能。数据结构与算法是计算机科学的基石，理解它们对于成为优秀的程序员至关重要。
+
+### 1.2 基本概念
+
+#### 时间复杂度
+时间复杂度描述了算法运行时间随输入规模增长的变化趋势。
+
+常见的时间复杂度（按效率从高到低）：
+- O(1) - 常数时间
+- O(log n) - 对数时间
+- O(n) - 线性时间
+- O(n log n) - 线性对数时间
+- O(n²) - 平方时间
+- O(2^n) - 指数时间
+
+#### 空间复杂度
+空间复杂度描述了算法所需内存空间随输入规模增长的变化趋势。
+
+## 第二章：线性数据结构
+
+### 2.1 数组
+
+数组是最基本的数据结构，它是一组相同类型元素的集合。
+
+特点：
+- 内存连续
+- 随机访问 O(1)
+- 插入删除 O(n)
+
+常见操作：
+```python
+# 创建数组
+arr = [1, 2, 3, 4, 5]
+
+# 访问元素
+value = arr[2]  # O(1)
+
+# 插入元素
+arr.append(6)   # O(1) 平均情况
+arr.insert(2, 10)  # O(n)
+
+# 删除元素
+arr.pop()       # O(1)
+arr.remove(3)   # O(n)
+
+# 查找元素
+index = arr.index(4)  # O(n)
+```
+
+### 2.2 链表
+
+链表是由节点组成的线性结构，每个节点包含数据和指向下一个节点的指针。
+
+特点：
+- 内存不连续
+- 动态分配
+- 插入删除 O(1)（已知位置）
+- 随机访问 O(n)
+
+单链表实现：
+```python
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+class LinkedList:
+    def __init__(self):
+        self.head = None
+    
+    def append(self, val):
+        new_node = ListNode(val)
+        if not self.head:
+            self.head = new_node
+            return
+        
+        current = self.head
+        while current.next:
+            current = current.next
+        current.next = new_node
+```
+
+### 2.3 栈
+
+栈是后进先出（LIFO）的数据结构。
+
+应用场景：
+- 函数调用栈
+- 表达式求值
+- 撤销操作
+- 浏览器历史
+
+实现：
+```python
+class Stack:
+    def __init__(self):
+        self.items = []
+    
+    def push(self, item):
+        self.items.append(item)
+    
+    def pop(self):
+        if not self.is_empty():
+            return self.items.pop()
+    
+    def peek(self):
+        if not self.is_empty():
+            return self.items[-1]
+    
+    def is_empty(self):
+        return len(self.items) == 0
+```
+
+### 2.4 队列
+
+队列是先进先出（FIFO）的数据结构。
+
+应用场景：
+- 任务调度
+- 消息队列
+- 广度优先搜索
+
+实现：
+```python
+from collections import deque
+
+class Queue:
+    def __init__(self):
+        self.items = deque()
+    
+    def enqueue(self, item):
+        self.items.append(item)
+    
+    def dequeue(self):
+        if not self.is_empty():
+            return self.items.popleft()
+    
+    def is_empty(self):
+        return len(self.items) == 0
+```
+
+## 第三章：树形结构
+
+### 3.1 二叉树
+
+二叉树是每个节点最多有两个子节点的树结构。
+
+```python
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+```
+
+遍历方式：
+- 前序遍历：根 -> 左 -> 右
+- 中序遍历：左 -> 根 -> 右
+- 后序遍历：左 -> 右 -> 根
+- 层序遍历：逐层从左到右
+
+### 3.2 二叉搜索树
+
+二叉搜索树（BST）是一种特殊的二叉树，满足：
+- 左子树所有节点值 < 根节点值
+- 右子树所有节点值 > 根节点值
+
+操作复杂度：
+- 查找：O(h)，h为树高
+- 插入：O(h)
+- 删除：O(h)
+
+平均情况：h = O(log n)
+最坏情况：h = O(n)
+
+### 3.3 平衡树
+
+为了避免BST退化为链表，引入平衡树概念。
+
+AVL树：
+- 任何节点的两个子树高度差不超过1
+- 严格平衡，查找效率高
+- 插入删除可能需要多次旋转
+
+红黑树：
+- 每个节点标记为红色或黑色
+- 根节点和叶子节点为黑色
+- 红色节点的子节点必须为黑色
+- 从任一节点到叶子节点的路径包含相同数量的黑色节点
+- 相对平衡，插入删除效率更高
+
+## 第四章：哈希表
+
+### 4.1 原理
+
+哈希表使用哈希函数将键映射到存储位置。
+
+基本操作：
+- 插入：计算哈希值，存储到对应位置
+- 查找：计算哈希值，直接访问
+- 删除：计算哈希值，删除对应元素
+
+### 4.2 哈希冲突
+
+当不同键映射到相同位置时，发生冲突。
+
+解决方法：
+1. 链地址法：每个位置维护链表
+2. 开放寻址法：查找下一个可用位置
+
+### 4.3 Python中的字典
+
+```python
+# 创建字典
+d = {'name': 'John', 'age': 30}
+
+# 常用操作
+d['email'] = 'john@example.com'  # O(1)
+value = d.get('name')              # O(1)
+del d['age']                       # O(1)
+
+# 遍历
+for key, value in d.items():       # O(n)
+    print(key, value)
+```
+
+## 第五章：算法设计
+
+### 5.1 分治算法
+
+将问题分解为更小的子问题，递归解决子问题，然后合并结果。
+
+经典应用：
+- 归并排序
+- 快速排序
+- 二分查找
+
+二分查找示例：
+```python
+def binary_search(arr, target):
+    left, right = 0, len(arr) - 1
+    
+    while left <= right:
+        mid = (left + right) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    
+    return -1
+```
+
+### 5.2 贪心算法
+
+每一步做出局部最优选择，希望达到全局最优。
+
+经典问题：
+- 活动选择问题
+- 霍夫曼编码
+- 最小生成树
+
+活动选择问题：
+```python
+def activity_selection(activities):
+    # activities: [(start, end), ...]
+    activities.sort(key=lambda x: x[1])  # 按结束时间排序
+    
+    selected = []
+    last_end = -float('inf')
+    
+    for start, end in activities:
+        if start >= last_end:
+            selected.append((start, end))
+            last_end = end
+    
+    return selected
+```
+
+### 5.3 动态规划
+
+将复杂问题分解为重叠子问题，保存子问题解避免重复计算。
+
+核心要素：
+- 最优子结构
+- 重叠子问题
+- 状态转移方程
+
+斐波那契数列：
+```python
+# 递归（指数时间）
+def fib_recursive(n):
+    if n <= 1:
+        return n
+    return fib_recursive(n-1) + fib_recursive(n-2)
+
+# 动态规划（线性时间）
+def fib_dp(n):
+    if n <= 1:
+        return n
+    
+    dp = [0] * (n + 1)
+    dp[1] = 1
+    
+    for i in range(2, n + 1):
+        dp[i] = dp[i-1] + dp[i-2]
+    
+    return dp[n]
+
+# 空间优化
+def fib_optimized(n):
+    if n <= 1:
+        return n
+    
+    a, b = 0, 1
+    for _ in range(2, n + 1):
+        a, b = b, a + b
+    
+    return b
+```
+
+### 5.4 回溯算法
+
+通过试错寻找所有可能的解。
+
+经典问题：
+- N皇后问题
+- 数独求解
+- 全排列
+
+全排列：
+```python
+def permute(nums):
+    result = []
+    backtrack(nums, [], result)
+    return result
+
+def backtrack(nums, path, result):
+    if not nums:
+        result.append(path[:])
+        return
+    
+    for i in range(len(nums)):
+        backtrack(nums[:i] + nums[i+1:], path + [nums[i]], result)
+```
+
+## 第六章：排序算法
+
+### 6.1 冒泡排序
+
+```python
+def bubble_sort(arr):
+    n = len(arr)
+    for i in range(n):
+        for j in range(n - i - 1):
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+    return arr
+
+# 时间复杂度：O(n²)
+# 空间复杂度：O(1)
+# 稳定排序
+```
+
+### 6.2 快速排序
+
+```python
+def quick_sort(arr):
+    if len(arr) <= 1:
+        return arr
+    
+    pivot = arr[len(arr) // 2]
+    left = [x for x in arr if x < pivot]
+    middle = [x for x in arr if x == pivot]
+    right = [x for x in arr if x > pivot]
+    
+    return quick_sort(left) + middle + quick_sort(right)
+
+# 平均时间复杂度：O(n log n)
+# 最坏时间复杂度：O(n²)
+# 空间复杂度：O(log n)
+```
+
+### 6.3 归并排序
+
+```python
+def merge_sort(arr):
+    if len(arr) <= 1:
+        return arr
+    
+    mid = len(arr) // 2
+    left = merge_sort(arr[:mid])
+    right = merge_sort(arr[mid:])
+    
+    return merge(left, right)
+
+def merge(left, right):
+    result = []
+    i = j = 0
+    
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+    
+    result.extend(left[i:])
+    result.extend(right[j:])
+    return result
+
+# 时间复杂度：O(n log n)
+# 空间复杂度：O(n)
+# 稳定排序
+```
+
+## 第七章：搜索算法
+
+### 7.1 深度优先搜索（DFS）
+
+```python
+def dfs(graph, start, visited=None):
+    if visited is None:
+        visited = set()
+    
+    visited.add(start)
+    print(start)
+    
+    for neighbor in graph[start]:
+        if neighbor not in visited:
+            dfs(graph, neighbor, visited)
+    
+    return visited
+```
+
+### 7.2 广度优先搜索（BFS）
+
+```python
+from collections import deque
+
+def bfs(graph, start):
+    visited = set()
+    queue = deque([start])
+    visited.add(start)
+    
+    while queue:
+        node = queue.popleft()
+        print(node)
+        
+        for neighbor in graph[node]:
+            if neighbor not in visited:
+                visited.add(neighbor)
+                queue.append(neighbor)
+    
+    return visited
+```
+
+## 第八章：图算法
+
+### 8.1 图的表示
+
+邻接矩阵：
+```python
+# 适用于稠密图
+graph = [
+    [0, 1, 0, 1],
+    [1, 0, 1, 0],
+    [0, 1, 0, 1],
+    [1, 0, 1, 0]
+]
+```
+
+邻接表：
+```python
+# 适用于稀疏图
+graph = {
+    0: [1, 3],
+    1: [0, 2],
+    2: [1, 3],
+    3: [0, 2]
+}
+```
+
+### 8.2 最短路径
+
+Dijkstra算法（非负权图）：
+```python
+import heapq
+
+def dijkstra(graph, start):
+    distances = {node: float('inf') for node in graph}
+    distances[start] = 0
+    
+    heap = [(0, start)]
+    
+    while heap:
+        current_dist, current = heapq.heappop(heap)
+        
+        if current_dist > distances[current]:
+            continue
+        
+        for neighbor, weight in graph[current].items():
+            distance = current_dist + weight
+            if distance < distances[neighbor]:
+                distances[neighbor] = distance
+                heapq.heappush(heap, (distance, neighbor))
+    
+    return distances
+
+# 时间复杂度：O((V + E) log V)
+```
+
+## 第九章：高级算法
+
+### 9.1 位操作
+
+```python
+# 判断奇数
+def is_odd(n):
+    return n & 1 == 1
+
+# 判断2的幂
+def is_power_of_two(n):
+    return n > 0 and (n & (n - 1)) == 0
+
+# 交换两个数
+def swap(a, b):
+    a = a ^ b
+    b = a ^ b
+    a = a ^ b
+    return a, b
+```
+
+### 9.2 前缀和
+
+```python
+def prefix_sum(arr):
+    n = len(arr)
+    prefix = [0] * (n + 1)
+    
+    for i in range(n):
+        prefix[i + 1] = prefix[i] + arr[i]
+    
+    return prefix
+
+# 区间求和 O(1)
+def range_sum(prefix, left, right):
+    return prefix[right + 1] - prefix[left]
+```
+
+## 第十章：算法优化技巧
+
+### 10.1 记忆化
+
+```python
+from functools import lru_cache
+
+@lru_cache(maxsize=None)
+def fibonacci(n):
+    if n <= 1:
+        return n
+    return fibonacci(n-1) + fibonacci(n-2)
+```
+
+### 10.2 双指针
+
+```python
+# 两数之和
+def two_sum(nums, target):
+    left, right = 0, len(nums) - 1
+    
+    while left < right:
+        total = nums[left] + nums[right]
+        if total == target:
+            return [left, right]
+        elif total < target:
+            left += 1
+        else:
+            right -= 1
+    
+    return []
+```
+
+### 10.3 滑动窗口
+
+```python
+def max_sliding_window(nums, k):
+    from collections import deque
+    
+    result = []
+    window = deque()
+    
+    for i, num in enumerate(nums):
+        # 移除超出窗口的元素
+        while window and window[0] <= i - k:
+            window.popleft()
+        
+        # 移除比当前元素小的元素
+        while window and nums[window[-1]] < num:
+            window.pop()
+        
+        window.append(i)
+        
+        # 窗口形成后记录最大值
+        if i >= k - 1:
+            result.append(nums[window[0]])
+    
+    return result
+
+# 时间复杂度：O(n)
+```
+
+## 结语
+
+数据结构与算法是编程的核心能力。掌握它们不仅能够帮助你写出更高效的代码，还能培养良好的思维方式。
+
+**学习建议：**
+
+1. 理解原理，不要死记硬背
+2. 动手实现，加深理解
+3. 多做练习，积累经验
+4. 分析复杂度，优化代码
+5. 持续学习，不断进步
+
+**推荐资源：**
+
+- 《算法导论》
+- 《数据结构与算法分析》
+- LeetCode 刷题
+- GitHub 开源项目
+
+记住：编程是一门实践性很强的技能，只有不断练习才能真正掌握。祝你学习愉快！
+
+---
+
+完
+
+---
+
+本文共计约3500字，全面涵盖了数据结构与算法的核心内容，包括线性结构、树形结构、哈希表、各种算法设计和排序搜索算法等。

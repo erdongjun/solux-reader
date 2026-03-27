@@ -5,11 +5,7 @@ class BookCard extends StatelessWidget {
   final Book book;
   final VoidCallback onTap;
 
-  const BookCard({
-    super.key,
-    required this.book,
-    required this.onTap,
-  });
+  const BookCard({super.key, required this.book, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -18,9 +14,7 @@ class BookCard extends StatelessWidget {
 
     return Card(
       elevation: 2,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(8),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(8),
@@ -65,18 +59,12 @@ class BookCard extends StatelessWidget {
                       book.author!,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.grey[600],
-                      ),
+                      style: TextStyle(fontSize: 12, color: Colors.grey[600]),
                     ),
                   if (hasPageCount)
                     Text(
-                      book.totalPages.toString() + ' 页',
-                      style: TextStyle(
-                        fontSize: 11,
-                        color: Colors.grey[500],
-                      ),
+                      '${book.totalPages} 页',
+                      style: TextStyle(fontSize: 11, color: Colors.grey[500]),
                     ),
                 ],
               ),
@@ -86,3 +74,4 @@ class BookCard extends StatelessWidget {
       ),
     );
   }
+}

@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 import '../../core/providers/book_provider.dart';
 import '../../core/providers/app_provider.dart';
 import '../../models/book.dart';
-import 'book_detail_screen.dart';
+import 'reading_screen.dart';
 import 'settings_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -63,61 +63,74 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildBookshelf(BuildContext context) {
     final bookProvider = context.watch<BookProvider>();
     final appProvider = context.watch<AppProvider>();
-    final allBooks = appProvider.demoBook != null
-        ? [appProvider.demoBook!, ...bookProvider.books]
-        : bookProvider.books;
+    final allBooks = [...appProvider.demoBooks, ...bookProvider.books];
 
     if (bookProvider.isLoading) {
-      return const Center(child: CircularProgressIndicator());
+      return SafeArea(child: const Center(child: CircularProgressIndicator()));
     }
 
     if (allBooks.isEmpty) {
-      return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.menu_book_outlined, size: 80, color: Colors.grey[400]),
-            const SizedBox(height: 16),
-            Text(
-              '暂无书籍',
-              style: TextStyle(fontSize: 18, color: Colors.grey[600]),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              '点击 + 号导入书籍',
-              style: TextStyle(fontSize: 14, color: Colors.grey[400]),
-            ),
-          ],
+      return SafeArea(
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(Icons.menu_book_outlined, size: 80, color: Colors.grey[400]),
+              const SizedBox(height: 16),
+              Text(
+                '暂无书籍',
+                style: TextStyle(fontSize: 18, color: Colors.grey[600]),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                '点击 + 号导入书籍',
+                style: TextStyle(fontSize: 14, color: Colors.grey[400]),
+              ),
+            ],
+          ),
         ),
       );
     }
 
-    return GridView.builder(
-      padding: const EdgeInsets.all(16),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 3,
-        childAspectRatio: 0.65,
-        crossAxisSpacing: 16,
-        mainAxisSpacing: 16,
+    return SafeArea(
+      child: GridView.builder(
+        padding: const EdgeInsets.all(16),
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 3,
+          childAspectRatio: 0.65,
+          crossAxisSpacing: 16,
+          mainAxisSpacing: 16,
+        ),
+        itemCount: allBooks.length,
+        itemBuilder: (context, index) {
+          final book = allBooks[index];
+          return _buildBookCard(book);
+        },
       ),
-      itemCount: allBooks.length,
-      itemBuilder: (context, index) {
-        final book = allBooks[index];
-        return _buildBookCard(book);
-      },
     );
   }
 
   Widget _buildBookCard(Book book) {
+    final appProvider = context.watch<AppProvider>();
+
     return Card(
       elevation: 2,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       child: InkWell(
         onTap: () {
+          if (!appProvider.isInitialized) {
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(const SnackBar(content: Text('应用正在初始化，请稍候...')));
+            return;
+          }
+
+          final content = appProvider.getDemoContent(book.id ?? 0) ?? '暂无内容';
+
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (context) => BookDetailScreen(book: book),
+              builder: (context) => ReadingScreen(book: book, content: content),
             ),
           );
         },
@@ -164,11 +177,39 @@ class _HomeScreenState extends State<HomeScreen> {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(fontSize: 12, color: Colors.grey[600]),
                     ),
-                  if (book.totalPages != null)
-                    Text(
-                      '${book.totalPages} 页',
-                      style: TextStyle(fontSize: 11, color: Colors.grey[500]),
-                    ),
+                  const SizedBox(height: 2),
+                  Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 2,
+                        ),
+                        decoration: BoxDecoration(
+                          color: _getFileTypeColor(book.fileType),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        child: Text(
+                          book.fileType.toUpperCase(),
+                          style: const TextStyle(
+                            fontSize: 10,
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                      if (book.totalPages != null) ...[
+                        const SizedBox(width: 4),
+                        Text(
+                          '${book.totalPages} 页',
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: Colors.grey[500],
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
                 ],
               ),
             ),
@@ -176,6 +217,21 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
     );
+  }
+
+  Color _getFileTypeColor(String fileType) {
+    switch (fileType.toLowerCase()) {
+      case 'md':
+        return Colors.blue;
+      case 'txt':
+        return Colors.green;
+      case 'pdf':
+        return Colors.red;
+      case 'docx':
+        return Colors.orange;
+      default:
+        return Colors.grey;
+    }
   }
 
   void _showImportDialog(BuildContext context) {

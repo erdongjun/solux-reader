@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'package:flutter_markdown/flutter_markdown.dart';
 import '../../models/chapter.dart';
 
 class MarkdownParser {

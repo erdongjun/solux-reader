@@ -24,14 +24,26 @@ class AppThemes {
           seedColor: Colors.blue,
           brightness: Brightness.light,
         ),
-        scaffoldBackgroundColor: Colors.white,
+        scaffoldBackgroundColor: const Color(0xFFFAFAFA), // 浅灰色背景，不是纯白
         cardColor: Colors.white,
         textTheme: const TextTheme(
           bodyLarge: TextStyle(
             fontSize: 18,
             height: 1.5,
             letterSpacing: 0.5,
-            color: Colors.black87,
+            color: Color(0xFF212121), // 深灰色文本，确保对比度
+          ),
+          bodyMedium: TextStyle(
+            fontSize: 16,
+            height: 1.5,
+            letterSpacing: 0.5,
+            color: Color(0xFF212121),
+          ),
+          titleLarge: TextStyle(
+            fontSize: 22,
+            height: 1.3,
+            fontWeight: FontWeight.bold,
+            color: Color(0xFF000000),
           ),
         ),
       ),
