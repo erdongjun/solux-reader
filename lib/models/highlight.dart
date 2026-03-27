@@ -9,6 +9,7 @@ class Highlight {
   final String color;
   final String? note;
   final int? createdDate;
+  final int colorIndex; // 颜色索引 0-4
 
   Highlight({
     this.id,
@@ -21,6 +22,7 @@ class Highlight {
     required this.color,
     this.note,
     this.createdDate,
+    this.colorIndex = 0,
   });
 
   Map<String, dynamic> toMap() {
@@ -35,6 +37,7 @@ class Highlight {
       'color': color,
       'note': note,
       'created_date': createdDate,
+      'color_index': colorIndex,
     };
   }
 
@@ -50,6 +53,7 @@ class Highlight {
       color: map['color'],
       note: map['note'],
       createdDate: map['created_date'],
+      colorIndex: map['color_index'] ?? 0,
     );
   }
 
@@ -64,6 +68,7 @@ class Highlight {
     String? color,
     String? note,
     int? createdDate,
+    int? colorIndex,
   }) {
     return Highlight(
       id: id ?? this.id,
@@ -76,6 +81,7 @@ class Highlight {
       color: color ?? this.color,
       note: note ?? this.note,
       createdDate: createdDate ?? this.createdDate,
+      colorIndex: colorIndex ?? this.colorIndex,
     );
   }
 }

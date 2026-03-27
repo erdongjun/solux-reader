@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 
 enum AppThemeMode { light, dark, warm, eyeCare }
 
+enum ReadingMode { scroll, page }
+
+enum TextAlignment { left, center, right, justify }
+
 class ThemeProvider with ChangeNotifier {
   AppThemeMode _themeMode = AppThemeMode.light;
   AppThemeMode get themeMode => _themeMode;
@@ -23,6 +27,22 @@ class ThemeProvider with ChangeNotifier {
 
   double _verticalMargin = 24.0;
   double get verticalMargin => _verticalMargin;
+
+  // 新增设置
+  double _paragraphSpacing = 1.0;
+  double get paragraphSpacing => _paragraphSpacing;
+
+  double _firstLineIndent = 0.0;
+  double get firstLineIndent => _firstLineIndent;
+
+  TextAlignment _textAlign = TextAlignment.left;
+  TextAlignment get textAlign => _textAlign;
+
+  ReadingMode _readingMode = ReadingMode.scroll;
+  ReadingMode get readingMode => _readingMode;
+
+  double _autoScrollSpeed = 1.0;
+  double get autoScrollSpeed => _autoScrollSpeed;
 
   ThemeProvider() {
     loadSettings();
@@ -59,6 +79,31 @@ class ThemeProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  void setParagraphSpacing(double spacing) {
+    _paragraphSpacing = spacing.clamp(0.8, 2.0);
+    notifyListeners();
+  }
+
+  void setFirstLineIndent(double indent) {
+    _firstLineIndent = indent.clamp(0.0, 50.0);
+    notifyListeners();
+  }
+
+  void setTextAlignment(TextAlignment alignment) {
+    _textAlign = alignment;
+    notifyListeners();
+  }
+
+  void setReadingMode(ReadingMode mode) {
+    _readingMode = mode;
+    notifyListeners();
+  }
+
+  void setAutoScrollSpeed(double speed) {
+    _autoScrollSpeed = speed.clamp(0.5, 10.0);
+    notifyListeners();
+  }
+
   void resetToDefaults() {
     _themeMode = AppThemeMode.light;
     _fontSize = 18.0;
@@ -67,6 +112,11 @@ class ThemeProvider with ChangeNotifier {
     _letterSpacing = 0.5;
     _horizontalMargin = 16.0;
     _verticalMargin = 24.0;
+    _paragraphSpacing = 1.0;
+    _firstLineIndent = 0.0;
+    _textAlign = TextAlignment.left;
+    _readingMode = ReadingMode.scroll;
+    _autoScrollSpeed = 1.0;
     notifyListeners();
   }
 

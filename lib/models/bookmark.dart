@@ -6,6 +6,8 @@ class Bookmark {
   final String? title;
   final String? note;
   final int? createdDate;
+  final String? category; // 书签分类
+  final int sortOrder; // 排序顺序
 
   Bookmark({
     this.id,
@@ -15,6 +17,8 @@ class Bookmark {
     this.title,
     this.note,
     this.createdDate,
+    this.category,
+    this.sortOrder = 0,
   });
 
   Map<String, dynamic> toMap() {
@@ -26,6 +30,8 @@ class Bookmark {
       'title': title,
       'note': note,
       'created_date': createdDate,
+      'category': category,
+      'sort_order': sortOrder,
     };
   }
 
@@ -38,6 +44,8 @@ class Bookmark {
       title: map['title'],
       note: map['note'],
       createdDate: map['created_date'],
+      category: map['category'],
+      sortOrder: map['sort_order'] ?? 0,
     );
   }
 
@@ -49,6 +57,8 @@ class Bookmark {
     String? title,
     String? note,
     int? createdDate,
+    String? category,
+    int? sortOrder,
   }) {
     return Bookmark(
       id: id ?? this.id,
@@ -58,6 +68,8 @@ class Bookmark {
       title: title ?? this.title,
       note: note ?? this.note,
       createdDate: createdDate ?? this.createdDate,
+      category: category ?? this.category,
+      sortOrder: sortOrder ?? this.sortOrder,
     );
   }
 }
