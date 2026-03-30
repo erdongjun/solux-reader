@@ -12,7 +12,12 @@ class SettingsScreen extends StatelessWidget {
       body: Consumer<ThemeProvider>(
         builder: (context, themeProvider, child) {
           return ListView(
-            padding: const EdgeInsets.all(16),
+            padding: EdgeInsets.only(
+              left: 16,
+              right: 16,
+              top: 16,
+              bottom: 16 + MediaQuery.of(context).padding.bottom,
+            ),
             children: [
               _buildSection('主题设置', [
                 _buildThemeSelector(themeProvider),

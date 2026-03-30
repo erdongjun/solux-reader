@@ -32,7 +32,9 @@ class ReaderApp extends StatelessWidget {
             title: '本地阅读器',
             debugShowCheckedModeBanner: false,
             theme: themeProvider.getTheme(),
-            home: const LoadingScreen(),
+            home: appProvider.currentError != null
+                ? ErrorScreen(error: appProvider.currentError!)
+                : const LoadingScreen(),
           );
         }
 
@@ -43,6 +45,46 @@ class ReaderApp extends StatelessWidget {
           home: const HomeScreen(),
         );
       },
+    );
+  }
+}
+
+class ErrorScreen extends StatelessWidget {
+  final String error;
+  const ErrorScreen({super.key, required this.error});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Icon(Icons.error_outline, color: Colors.red, size: 48),
+            const SizedBox(height: 16),
+            const Text(
+              '加载失败',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 8),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 32),
+              child: Text(
+                error,
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+              ),
+            ),
+            const SizedBox(height: 24),
+            ElevatedButton(
+              onPressed: () {
+                Provider.of<AppProvider>(context, listen: false).initialize();
+              },
+              child: const Text('重试'),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

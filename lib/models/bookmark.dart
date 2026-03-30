@@ -22,8 +22,7 @@ class Bookmark {
   });
 
   Map<String, dynamic> toMap() {
-    return {
-      'id': id,
+    final map = <String, dynamic>{
       'book_id': bookId,
       'chapter_id': chapterId,
       'page_number': pageNumber,
@@ -33,14 +32,18 @@ class Bookmark {
       'category': category,
       'sort_order': sortOrder,
     };
+    if (id != null) {
+      map['id'] = id;
+    }
+    return map;
   }
 
   factory Bookmark.fromMap(Map<String, dynamic> map) {
     return Bookmark(
       id: map['id'],
-      bookId: map['book_id'],
-      chapterId: map['chapter_id'],
-      pageNumber: map['page_number'],
+      bookId: map['book_id'] ?? 0,
+      chapterId: map['chapter_id'] ?? 0,
+      pageNumber: map['page_number'] ?? 1,
       title: map['title'],
       note: map['note'],
       createdDate: map['created_date'],

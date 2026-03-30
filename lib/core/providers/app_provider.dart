@@ -23,7 +23,14 @@ class AppProvider with ChangeNotifier {
     try {
       _createDemoBooks();
 
-      await DatabaseHelper.instance.db;
+      if (!kIsWeb) {
+        await DatabaseHelper.instance.db;
+      } else {
+        // On web, we skip database for now.
+        // In a real app, we would use a web-compatible database.
+        print('Running on web: Skipping database initialization');
+      }
+
       _isInitialized = true;
       _currentError = null;
 
@@ -35,6 +42,9 @@ class AppProvider with ChangeNotifier {
   }
 
   void _createDemoBooks() {
+    _demoBooks.clear();
+    _demoContents.clear();
+    
     // Markdown Demo Book
     final markdownContent = _getMarkdownDemoContent();
     _demoContents[-1] = markdownContent;

@@ -88,8 +88,23 @@ class ReadingProvider with ChangeNotifier {
     }
   }
 
+  Future<void> loadAllBookmarks() async {
+    try {
+      final bookmarksData = await DatabaseHelper.instance.query(
+        'bookmarks',
+        orderBy: 'created_date DESC',
+      );
+      _bookmarks = bookmarksData.map((data) => Bookmark.fromMap(data)).toList();
+      notifyListeners();
+    } catch (e) {
+      _error = e.toString();
+      notifyListeners();
+    }
+  }
+
   Future<void> addBookmark(Bookmark bookmark) async {
     try {
+      _error = null;
       final id = await DatabaseHelper.instance.insert(
         'bookmarks',
         bookmark.toMap(),
@@ -100,6 +115,7 @@ class ReadingProvider with ChangeNotifier {
     } catch (e) {
       _error = e.toString();
       notifyListeners();
+      rethrow;
     }
   }
 

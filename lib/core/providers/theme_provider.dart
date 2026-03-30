@@ -6,6 +6,8 @@ enum ReadingMode { scroll, page }
 
 enum TextAlignment { left, center, right, justify }
 
+enum ScrollDirection { horizontal, vertical }
+
 class ThemeProvider with ChangeNotifier {
   AppThemeMode _themeMode = AppThemeMode.light;
   AppThemeMode get themeMode => _themeMode;
@@ -43,6 +45,9 @@ class ThemeProvider with ChangeNotifier {
 
   double _autoScrollSpeed = 1.0;
   double get autoScrollSpeed => _autoScrollSpeed;
+
+  ScrollDirection _scrollDirection = ScrollDirection.horizontal;
+  ScrollDirection get scrollDirection => _scrollDirection;
 
   ThemeProvider() {
     loadSettings();
@@ -104,6 +109,11 @@ class ThemeProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  void setScrollDirection(ScrollDirection direction) {
+    _scrollDirection = direction;
+    notifyListeners();
+  }
+
   void resetToDefaults() {
     _themeMode = AppThemeMode.light;
     _fontSize = 18.0;
@@ -117,6 +127,7 @@ class ThemeProvider with ChangeNotifier {
     _textAlign = TextAlignment.left;
     _readingMode = ReadingMode.scroll;
     _autoScrollSpeed = 1.0;
+    _scrollDirection = ScrollDirection.horizontal;
     notifyListeners();
   }
 

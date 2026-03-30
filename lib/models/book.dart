@@ -10,6 +10,7 @@ class Book {
   final int? fileSize;
   final int? addedDate;
   final int? lastReadDate;
+  final String? remark;
 
   Book({
     this.id,
@@ -23,6 +24,7 @@ class Book {
     this.fileSize,
     this.addedDate,
     this.lastReadDate,
+    this.remark,
   });
 
   Map<String, dynamic> toMap() {
@@ -38,6 +40,7 @@ class Book {
       'file_size': fileSize,
       'added_date': addedDate,
       'last_read_date': lastReadDate,
+      'remark': remark,
     };
   }
 
@@ -54,6 +57,7 @@ class Book {
       fileSize: map['file_size'],
       addedDate: map['added_date'],
       lastReadDate: map['last_read_date'],
+      remark: map['remark'],
     );
   }
 
@@ -69,6 +73,7 @@ class Book {
     int? fileSize,
     int? addedDate,
     int? lastReadDate,
+    String? remark,
   }) {
     return Book(
       id: id ?? this.id,
@@ -82,6 +87,7 @@ class Book {
       fileSize: fileSize ?? this.fileSize,
       addedDate: addedDate ?? this.addedDate,
       lastReadDate: lastReadDate ?? this.lastReadDate,
+      remark: remark ?? this.remark,
     );
   }
 }
